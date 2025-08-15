@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #111;
+      --card-bg: #1a1a1a;
+      --btn-bg: #f5f5f5;
+      --btn-hover: #e0e0e0;
+      --text-color: #ffffff;
+      --display-bg: #000;
+      --green: #2ecc71;
+      --red: #e74c3c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: var(--text-color);
+    }
+
+    .calculator {
+      background-color: var(--card-bg);
+      padding: 30px 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      width: 340px;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      background-color: var(--display-bg);
+      color: white;
+      font-size: 2rem;
+      text-align: right;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      padding: 18px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      background-color: var(--btn-bg);
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+      background-color: var(--btn-hover);
+      transform: scale(1.04);
+    }
+
+    .operator {
+      background-color: #dcdcdc;
+    }
+
+    .clear {
+      background-color: var(--red);
+      color: white;
+      grid-column: span 2;
+    }
+
+    .equals {
+      background-color: var(--green);
+      color: white;
+      grid-column: span 2;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .calculator {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <input type="text" class="display" id="display" disabled>
+    <div class="buttons">
+      <button class="clear">C</button>
+      <button class="operator">√</button>
+      <button class="operator">/</button>
+      <button class="operator">*</button>
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="operator">-</button>
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button class="operator">+</button>
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="equals">=</button>
+      <button>0</button>
+      <button>.</button>
+    </div>
+  </div>
+
+  <footer>
+    Created by Aaditya Singh from Galgotias University for Oasis Internship &copy; 2025
+  </footer>
+
+  <script>
+    const display = document.getElementById('display');
+    const buttons = document.querySelectorAll('button');
+    let currentInput = '';
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const value = button.textContent;
+
+        if (value === 'C') {
+          currentInput = '';
+          display.value = '';
+        } else if (value === '=') {
+          try {
+            currentInput = eval(currentInput).toString();
+            display.value = currentInput;
+          } catch {
+            display.value = 'Error';
+            currentInput = '';
+          }
+        } else if (value === '√') {
+          try {
+            currentInput = Math.sqrt(eval(currentInput)).toString();
+            display.value = currentInput;
+          } catch {
+            display.value = 'Error';
+            currentInput = '';
+          }
+        } else {
+          currentInput += value;
+          display.value = currentInput;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
