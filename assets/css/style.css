@@ -1,1 +1,292 @@
+/* SMART CALCULATOR v2.0.0 */
+:root {
+    --bg-primary: #050816;
+    --bg-secondary: #0f172a;
+    --card-bg: rgba(255, 255, 255, .08);
+    --glass-border: rgba(255, 255, 255, .12);
+    --button-bg: rgba(255, 255, 255, .08);
+    --text-primary: #fff;
+    --text-secondary: #94a3b8;
+    --accent: #38bdf8;
+    --accent-purple: #8b5cf6;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --shadow: 0 25px 60px rgba(0, 0, 0, .45);
+    --focus-ring: 0 0 0 3px var(--accent);
+}
 
+.light-theme {
+    --bg-primary: #f5f7fb;
+    --bg-secondary: #fff;
+    --card-bg: rgba(255, 255, 255, .92);
+    --glass-border: rgba(0, 0, 0, .08);
+    --button-bg: #eef3ff;
+    --text-primary: #111827;
+    --text-secondary: #64748b;
+    background: linear-gradient(135deg, #f8fbff 0%, #edf6ff 46%, #f5f0ff 100%);
+}
+
+/* Keep the footer distinct and readable against the light page background. */
+.light-theme .app-footer {
+    border-top-color: rgba(15, 23, 42, .12);
+    background: rgba(226, 232, 240, .94);
+}
+.light-theme .footer-brand p,
+.light-theme .footer-links a {
+    color: #475569;
+}
+.light-theme .brand-text p {
+    color: #1e293b;
+    font-weight: 600;
+}
+.light-theme .footer-bottom {
+    color: #475569;
+    border-top-color: rgba(15, 23, 42, .12);
+}
+
+.light-theme .calculator-card {
+    border-color: rgba(125, 154, 196, .32);
+    background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(232,242,255,.88));
+    box-shadow: 0 28px 70px rgba(58, 92, 140, .18), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.light-theme .calculator-card::after {
+    position: absolute;
+    top: -150px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(125,211,252,.32), rgba(196,181,253,.12) 48%, transparent 70%);
+    content: "";
+    pointer-events: none;
+    z-index: 0;
+}
+.light-theme .calculator-card > * { position: relative; z-index: 1; }
+
+/* Higher-contrast calculator surfaces and labels in light mode. */
+.light-theme .display-panel {
+    position: relative;
+    overflow: hidden;
+    border-color: #cbd5e1;
+    background: linear-gradient(145deg, #e0f2fe, #eef2ff 55%, #f5f3ff);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 12px 28px rgba(59,130,246,.08);
+}
+.light-theme .display-panel::after {
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    width: 120px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+    content: "";
+}
+.light-theme .info-box,
+.light-theme .scientific-panel,
+.light-theme .history-item {
+    border-color: #cbd5e1;
+    background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(241,245,249,.82));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 8px 18px rgba(71,85,105,.06);
+}
+.light-theme .quick-btn,
+.light-theme .science-btn,
+.light-theme .calc-btn {
+    border-color: #cbd5e1;
+    background: linear-gradient(145deg, #fff, #eaf0f8);
+    color: #1e293b;
+    box-shadow: inset 0 1px 0 #fff, 0 5px 12px rgba(71,85,105,.1);
+}
+.light-theme .quick-btn {
+    background: linear-gradient(145deg, #f2fbff, #dbeafe);
+    color: #075985;
+}
+.light-theme .science-btn {
+    background: linear-gradient(145deg, #faf5ff, #e9d5ff);
+    color: #6b21a8;
+}
+.light-theme .quick-btn:hover,
+.light-theme .science-btn:hover,
+.light-theme .calc-btn:hover {
+    background: linear-gradient(145deg, #f0f9ff, #dbeafe);
+    box-shadow: inset 0 1px 0 #fff, 0 12px 20px rgba(59,130,246,.16);
+}
+.light-theme .calc-btn.operator { background: linear-gradient(145deg, #dff6ff, #bfdbfe); color: #0369a1; }
+.light-theme .calc-btn.function,
+.light-theme .calc-btn.secondary { background: linear-gradient(145deg, #f3e8ff, #ddd6fe); color: #6d28d9; }
+.light-theme .calc-btn.warning { background: linear-gradient(145deg, #fff7d6, #fde68a); color: #92400e; }
+.light-theme .calc-btn.danger { background: linear-gradient(145deg, #fff1f2, #fecaca); color: #b91c1c; }
+.light-theme .calc-btn.equals { box-shadow: 0 12px 24px rgba(99,102,241,.28), inset 0 1px 0 rgba(255,255,255,.35); }
+.light-theme .history-item:hover { border-color: #38bdf8; background: linear-gradient(145deg, #f0f9ff, #dbeafe); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 28px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text-primary);
+    font-family: "Inter", sans-serif;
+    background: radial-gradient(circle at top left, #1e3a8a, transparent 35%), radial-gradient(circle at bottom right, #7c3aed, transparent 35%), var(--bg-primary);
+    transition: background .35s, color .35s;
+}
+button, input { font: inherit; }
+button { border: 0; cursor: pointer; user-select: none; touch-action: manipulation; transition: transform .25s, background .25s, box-shadow .25s; }
+button:active { transform: scale(.95); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 0; box-shadow: var(--focus-ring); outline-offset: 4px; }
+a { color: inherit; text-decoration: none; }
+
+.background-animation { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.background-animation::before, .background-animation::after {
+    position: absolute; width: 420px; height: 420px; border-radius: 50%; content: ""; filter: blur(90px); opacity: .22; animation: floating 10s ease-in-out infinite alternate;
+}
+.background-animation::before { top: 8%; left: 8%; background: #38bdf8; }
+.background-animation::after { right: 8%; bottom: 8%; background: #8b5cf6; }
+@keyframes floating { to { transform: translateY(-80px) scale(1.18); } }
+
+.app-header, .app-container, .feature-section, .shortcut-section, .project-info { width: min(92%, 1400px); margin-inline: auto; }
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-block: 40px; }
+.brand, .header-actions { display: flex; align-items: center; }
+.brand { gap: 18px; }
+.brand-logo { display: grid; width: 68px; height: 68px; place-items: center; border-radius: 22px; background: linear-gradient(135deg, var(--accent), var(--accent-purple)); box-shadow: 0 15px 35px rgba(56, 189, 248, .35); font-size: 2rem; }
+.brand-text h1 { font-size: 2rem; font-weight: 800; }
+.brand-text p, .info-box p, .feature-card p, .footer-brand p, .footer-bottom, .shortcuts span, .version-card p { color: var(--text-secondary); }
+.brand-text p { margin-top: 6px; }
+.header-actions { gap: 15px; }
+.header-btn { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid var(--glass-border); border-radius: 50%; background: var(--button-bg); color: var(--text-primary); font-size: 1.2rem; backdrop-filter: blur(18px); }
+.header-btn:hover { transform: translateY(-4px); background: rgba(255, 255, 255, .16); }
+
+.app-container { padding-bottom: 60px; }
+.calculator-layout { display: flex; align-items: flex-start; justify-content: center; gap: 28px; }
+.calculator-card, .history-panel, .feature-card, .shortcut-card, .info-card, .version-card { border: 1px solid var(--glass-border); background: var(--card-bg); box-shadow: var(--shadow); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); }
+.calculator-card { position: relative; flex: 1; width: 100%; max-width: 760px; padding: 32px; overflow: hidden; border-radius: 34px; box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.08); }
+.calculator-card::before, .history-panel::before { position: absolute; top: 0; left: -120%; width: 80%; height: 100%; content: ""; background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .12), transparent); transition: left .8s; pointer-events: none; }
+.calculator-card:hover::before, .history-panel:hover::before { left: 120%; }
+
+.display-panel { padding: 24px; margin-bottom: 22px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 26px; background: rgba(0, 0, 0, .28); }
+.display-header, .panel-header, .history-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.display-header { margin-bottom: 18px; }
+.mode-status { padding: 7px 16px; border-radius: 30px; background: rgba(56, 189, 248, .15); color: var(--accent); font-size: .82rem; font-weight: 600; }
+.memory-status { color: var(--text-secondary); font-size: .9rem; font-weight: 600; }
+.previous-display { min-height: 28px; overflow: hidden; color: var(--text-secondary); text-align: right; white-space: nowrap; font-size: 1.1rem; }
+.main-display { margin-top: 8px; }
+.main-display input { width: 100%; padding: 14px 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); text-align: right; letter-spacing: 1px; font-size: 3rem; font-weight: 700; text-overflow: ellipsis; }
+.calculation-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 18px; }
+.info-box { padding: 16px; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; background: rgba(255,255,255,.05); text-align: center; transition: .3s; }
+.info-box:hover { transform: translateY(-4px); background: rgba(255,255,255,.09); }
+.info-box span { display: block; margin-bottom: 8px; font-size: 1.5rem; }
+.info-box p { font-size: .82rem; }
+
+.quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+.quick-btn, .science-btn { border: 1px solid var(--glass-border); border-radius: 16px; color: var(--text-primary); font-weight: 700; }
+.quick-btn { height: 48px; background: var(--button-bg); }
+.quick-btn:hover { transform: translateY(-3px); background: rgba(56,189,248,.18); }
+.scientific-panel { padding: 22px; margin-bottom: 24px; border: 1px solid var(--glass-border); border-radius: 24px; background: rgba(255,255,255,.05); }
+.panel-header { margin-bottom: 20px; }
+.panel-header h3 { font-size: 1.15rem; }
+.mode-switch { padding: 9px 18px; border-radius: 25px; background: linear-gradient(135deg, var(--accent), var(--accent-purple)); color: #fff; }
+.mode-switch:hover { transform: translateY(-3px); }
+.scientific-buttons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.scientific-panel.is-collapsed .scientific-buttons { display: none; }
+.scientific-panel.is-collapsed .panel-header { margin-bottom: 0; }
+.science-btn { height: 50px; background: rgba(255,255,255,.08); }
+.science-btn:hover { transform: translateY(-4px); background: rgba(139,92,246,.22); }
+
+.calculator-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.calc-btn { height: 66px; border: 1px solid var(--glass-border); border-radius: 18px; background: var(--button-bg); color: var(--text-primary); font-size: 1.25rem; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.calc-btn:hover { transform: translateY(-4px); border-color: rgba(56,189,248,.35); background: rgba(255,255,255,.16); box-shadow: 0 12px 25px rgba(0,0,0,.2); }
+.calc-btn:focus-visible, .quick-btn:focus-visible, .science-btn:focus-visible { outline-offset: 2px; }
+.calc-btn.operator { background: rgba(56,189,248,.18); color: var(--accent); }
+.calc-btn.function, .calc-btn.secondary { background: rgba(139,92,246,.16); color: #d8b4fe; }
+.calc-btn.warning { background: rgba(245,158,11,.2); color: #fbbf24; }
+.calc-btn.danger { background: rgba(239,68,68,.2); color: #fca5a5; }
+.calc-btn.equals { background: linear-gradient(135deg, var(--accent), var(--accent-purple)); color: #fff; }
+
+.history-panel { position: sticky; top: 30px; display: none; flex: 0 0 340px; width: 340px; min-width: 0; padding: 24px; overflow: hidden; border-radius: 30px; }
+.history-panel.active { display: block; }
+.history-header { margin-bottom: 22px; }
+.history-header h2 { font-size: 1.3rem; }
+.close-history { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.08); color: var(--text-primary); }
+.close-history:hover { transform: rotate(90deg); background: var(--danger); }
+.history-content { max-height: 420px; padding-right: 6px; overflow-y: auto; }
+.empty-history { display: flex; min-height: 260px; flex-direction: column; align-items: center; justify-content: center; color: var(--text-secondary); text-align: center; }
+.empty-history span { margin-bottom: 15px; font-size: 3rem; }
+.empty-history p { margin-bottom: 6px; color: var(--text-primary); font-size: 1.05rem; }
+.history-item { display: block; width: 100%; padding: 16px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; background: rgba(255,255,255,.06); color: var(--text-primary); text-align: left; }
+.history-item:hover { transform: translateX(6px); border-color: rgba(56,189,248,.35); background: rgba(255,255,255,.12); }
+.history-item p { margin-bottom: 8px; overflow-wrap: anywhere; color: var(--text-secondary); font-size: .92rem; }
+.history-item strong { display: block; color: var(--accent); font-size: 1.1rem; }
+.clear-history { width: 100%; height: 52px; margin-top: 20px; border-radius: 16px; background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; font-weight: 700; }
+.clear-history:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(239,68,68,.35); }
+.history-content::-webkit-scrollbar { width: 8px; }
+.history-content::-webkit-scrollbar-thumb { border-radius: 20px; background: linear-gradient(var(--accent), var(--accent-purple)); }
+.history-content { scrollbar-color: var(--accent) transparent; scrollbar-width: thin; }
+
+.feature-section { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-block: 70px; }
+.feature-card { padding: 28px; border-radius: 25px; text-align: center; transition: .35s; }
+.feature-card:hover, .info-card:hover, .version-card:hover { transform: translateY(-8px); background: rgba(255,255,255,.12); }
+.feature-icon { display: block; margin-bottom: 15px; font-size: 2.4rem; }
+.feature-card h3 { margin-bottom: 12px; }
+.feature-card p { line-height: 1.6; }
+.shortcut-section { margin-bottom: 70px; }
+.shortcut-card { padding: 35px; border-radius: 30px; }
+.shortcut-card h2 { margin-bottom: 25px; }
+.shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 20px; }
+.shortcuts div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+kbd { padding: 10px 18px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: #020617; color: var(--accent); font-weight: 700; }
+.project-info { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 70px; }
+.info-card, .version-card { padding: 35px; border-radius: 30px; transition: .35s; }
+.info-card h2, .version-card h2 { margin-bottom: 18px; }
+.info-card p { margin-bottom: 15px; color: var(--text-secondary); line-height: 1.8; }
+.version-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.version-card span { margin: 18px 0; background: linear-gradient(135deg,var(--accent),var(--accent-purple)); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 3rem; font-weight: 800; }
+.app-footer { padding: 60px 8%; border-top: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.35); backdrop-filter: blur(20px); }
+.footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; width: min(100%,1200px); margin: auto; }
+.footer-brand h2, .footer-links h3 { margin-bottom: 15px; }
+.footer-brand p { max-width: 420px; line-height: 1.7; }
+.footer-links { display: flex; flex-direction: column; gap: 12px; }
+.footer-links a { width: fit-content; color: var(--text-secondary); }
+.footer-links a:hover { transform: translateX(6px); color: var(--accent); }
+.footer-links a:focus-visible { border-radius: 4px; outline-offset: 3px; }
+.footer-bottom { width: min(100%,1200px); padding-top: 25px; margin: 45px auto 0; border-top: 1px solid rgba(255,255,255,.08); text-align: center; line-height: 2; }
+.footer-bottom strong { color: var(--accent); }
+.error { color: var(--danger) !important; animation: shake .35s ease; }
+.copied { color: #22c55e !important; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #020617; }
+::-webkit-scrollbar-thumb { border-radius: 20px; background: linear-gradient(var(--accent),var(--accent-purple)); }
+::selection { background: var(--accent); color: #020617; }
+
+@media (max-width: 1100px) {
+    .calculator-layout { flex-direction: column; }
+    .calculator-card { max-width: none; }
+    .history-panel { position: relative; top: 0; flex-basis: auto; width: 100%; margin-top: 0; }
+    .feature-section { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 850px) {
+    .app-header { flex-direction: column; text-align: center; }
+    .project-info, .footer-content { grid-template-columns: 1fr; }
+    .footer-content { text-align: center; }
+    .footer-brand p { margin-inline: auto; }
+}
+@media (max-width: 700px) {
+    .calculation-info { grid-template-columns: 1fr; }
+    .quick-actions { grid-template-columns: repeat(2,1fr); }
+    .scientific-buttons { grid-template-columns: repeat(3,1fr); }
+    .main-display input { font-size: 2.3rem; }
+}
+@media (max-width: 600px) {
+    .app-header, .app-container, .feature-section, .shortcut-section, .project-info { width: 95%; }
+    .calculator-card { padding: 20px; border-radius: 26px; }
+    .display-panel, .scientific-panel { padding: 18px; }
+    .main-display input { font-size: 2.1rem; }
+    .scientific-buttons { grid-template-columns: repeat(2,1fr); }
+    .calculator-buttons { gap: 10px; }
+    .calc-btn { height: 60px; font-size: 1.1rem; }
+    .feature-section { grid-template-columns: 1fr; }
+    .shortcut-card, .info-card, .version-card { padding: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
+@media print { body { min-width: 0; background: #fff; color: #000; } .background-animation, .header-actions, .quick-actions, .scientific-panel, .history-panel, .app-footer { display: none !important; } .calculator-card { max-width: none; border-color: #000; box-shadow: none; } }
