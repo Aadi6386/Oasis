@@ -1,193 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Calculator</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #111;
-      --card-bg: #1a1a1a;
-      --btn-bg: #f5f5f5;
-      --btn-hover: #e0e0e0;
-      --text-color: #ffffff;
-      --display-bg: #000;
-      --green: #2ecc71;
-      --red: #e74c3c;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern, local-first calculator with scientific tools, memory, history, and keyboard shortcuts.">
+    <meta name="keywords" content="calculator, smart calculator, JavaScript calculator, scientific calculator">
+    <meta name="author" content="Aaditya Singh">
+    <meta name="theme-color" content="#050816">
+    <link rel="canonical" href="https://aadi6386.github.io/smart-calculator-js/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Smart Calculator | Advanced Calculator">
+    <meta property="og:description" content="A modern, local-first calculator with scientific tools, memory, history, and keyboard shortcuts.">
+    <meta property="og:url" content="https://aadi6386.github.io/smart-calculator-js/">
+    <meta property="og:site_name" content="Smart Calculator">
+    <meta property="og:image" content="https://aadi6386.github.io/smart-calculator-js/assets/images/preview.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Smart Calculator | Advanced Calculator">
+    <meta name="twitter:description" content="A modern, local-first calculator with scientific tools, memory, history, and keyboard shortcuts.">
+    <title>Smart Calculator | Advanced Calculator</title>
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      font-family: 'Inter', sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      color: var(--text-color);
-    }
-
-    .calculator {
-      background-color: var(--card-bg);
-      padding: 30px 25px;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      width: 340px;
-      animation: fadeIn 0.7s ease;
-    }
-
-    .display {
-      width: 100%;
-      height: 60px;
-      background-color: var(--display-bg);
-      color: white;
-      font-size: 2rem;
-      text-align: right;
-      padding: 10px 15px;
-      border: none;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
-    }
-
-    .buttons {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    button {
-      padding: 18px;
-      font-size: 1.1rem;
-      border: none;
-      border-radius: 10px;
-      background-color: var(--btn-bg);
-      color: #000;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    }
-
-    button:hover {
-      background-color: var(--btn-hover);
-      transform: scale(1.04);
-    }
-
-    .operator {
-      background-color: #dcdcdc;
-    }
-
-    .clear {
-      background-color: var(--red);
-      color: white;
-      grid-column: span 2;
-    }
-
-    .equals {
-      background-color: var(--green);
-      color: white;
-      grid-column: span 2;
-    }
-
-    footer {
-      margin-top: 40px;
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.5);
-      text-align: center;
-      animation: fadeIn 1.2s ease;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 400px) {
-      .calculator {
-        width: 90%;
-      }
-    }
-  </style>
+    <!-- Fonts and application styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/images/favicon.ico">
 </head>
 <body>
+    <div class="background-animation" aria-hidden="true"></div>
 
-  <div class="calculator">
-    <input type="text" class="display" id="display" disabled>
-    <div class="buttons">
-      <button class="clear">C</button>
-      <button class="operator">√</button>
-      <button class="operator">/</button>
-      <button class="operator">*</button>
-      <button>7</button>
-      <button>8</button>
-      <button>9</button>
-      <button class="operator">-</button>
-      <button>4</button>
-      <button>5</button>
-      <button>6</button>
-      <button class="operator">+</button>
-      <button>1</button>
-      <button>2</button>
-      <button>3</button>
-      <button class="equals">=</button>
-      <button>0</button>
-      <button>.</button>
-    </div>
-  </div>
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-logo" aria-hidden="true">🧮</div>
+            <div class="brand-text">
+                <h1>Smart Calculator</h1>
+                <p>Calculate smarter. Think faster.</p>
+            </div>
+        </div>
+        <div class="header-actions" aria-label="Calculator controls">
+            <button class="header-btn" id="theme-toggle" type="button" title="Switch colour theme" aria-label="Switch to light theme">🌙</button>
+            <button class="header-btn" id="history-toggle" type="button" title="Open calculation history" aria-label="Open calculation history" aria-controls="history-panel" aria-expanded="false">📜</button>
+        </div>
+    </header>
 
-  <footer>
-    Created by Aaditya Singh from Galgotias University for Oasis Internship &copy; 2025
-  </footer>
+    <main class="app-container">
+        <section class="calculator-layout" aria-label="Smart Calculator">
+            <section class="calculator-card" aria-labelledby="calculator-heading">
+                <h2 class="sr-only" id="calculator-heading">Calculator</h2>
 
-  <script>
-    const display = document.getElementById('display');
-    const buttons = document.querySelectorAll('button');
-    let currentInput = '';
+                <div class="display-panel">
+                    <div class="display-header">
+                        <span class="mode-status">Standard Mode</span>
+                        <span class="memory-status" id="memory-status" role="status" aria-live="polite">M: 0</span>
+                    </div>
+                    <div class="previous-display" id="previous-display" aria-live="polite" aria-atomic="true">0</div>
+                    <div class="main-display">
+                        <input id="display" type="text" value="0" readonly aria-label="Calculator result" aria-live="polite" aria-atomic="true" title="Double-click to copy the result">
+                    </div>
+		    <div
+    			id="screen-reader-status"
+    			class="sr-only"
+    			aria-live="polite"
+    			aria-atomic="true">
+		    </div>
+                    <div class="calculation-info" aria-label="Calculator benefits">
+                        <div class="info-box"><span aria-hidden="true">⚡</span><p>Instant Calculation</p></div>
+                        <div class="info-box"><span aria-hidden="true">🔒</span><p>Secure Local</p></div>
+                        <div class="info-box"><span aria-hidden="true">🚀</span><p>Smart Engine</p></div>
+                    </div>
+                </div>
 
-    buttons.forEach(button => {
-      button.addEventListener('click', () => {
-        const value = button.textContent;
+                <div class="quick-actions" aria-label="Memory controls">
+                    <button class="quick-btn" type="button" data-action="memory-clear" title="Clear memory" aria-label="Clear memory">MC</button>
+                    <button class="quick-btn" type="button" data-action="memory-recall" title="Recall memory" aria-label="Recall memory">MR</button>
+                    <button class="quick-btn" type="button" data-action="memory-add" title="Add result to memory" aria-label="Add result to memory">M+</button>
+                    <button class="quick-btn" type="button" data-action="memory-minus" title="Subtract result from memory" aria-label="Subtract result from memory">M−</button>
+                </div>
 
-        if (value === 'C') {
-          currentInput = '';
-          display.value = '';
-        } else if (value === '=') {
-          try {
-            currentInput = eval(currentInput).toString();
-            display.value = currentInput;
-          } catch {
-            display.value = 'Error';
-            currentInput = '';
-          }
-        } else if (value === '√') {
-          try {
-            currentInput = Math.sqrt(eval(currentInput)).toString();
-            display.value = currentInput;
-          } catch {
-            display.value = 'Error';
-            currentInput = '';
-          }
-        } else {
-          currentInput += value;
-          display.value = currentInput;
-        }
-      });
-    });
-  </script>
+                <section class="scientific-panel" aria-labelledby="scientific-heading">
+                    <div class="panel-header">
+                        <h3 id="scientific-heading">Scientific Tools</h3>
+                        <button class="mode-switch" id="scientific-toggle" type="button" title="Hide scientific tools" aria-expanded="true" aria-controls="scientific-tools">Hide</button>
+                    </div>
+                    <div class="scientific-buttons" id="scientific-tools">
+                        <button class="science-btn" type="button" data-value="sin" title="Sine">sin</button>
+                        <button class="science-btn" type="button" data-value="cos" title="Cosine">cos</button>
+                        <button class="science-btn" type="button" data-value="tan" title="Tangent">tan</button>
+                        <button class="science-btn" type="button" data-value="sqrt" title="Square root">√x</button>
+                        <button class="science-btn" type="button" data-value="power" title="Square">x²</button>
+                        <button class="science-btn" type="button" data-value="log" title="Base 10 logarithm">log</button>
+                    </div>
+                </section>
 
+                <div class="calculator-buttons" aria-label="Calculator keypad">
+                    <button class="calc-btn danger" type="button" data-action="clear" title="Clear all">AC</button>
+                    <button class="calc-btn warning" type="button" data-action="delete" title="Delete last digit">DEL</button>
+                    <button class="calc-btn function" type="button" data-action="percentage" title="Percentage">%</button>
+                    <button class="calc-btn operator" type="button" data-value="/" title="Divide">÷</button>
+                    <button class="calc-btn" type="button" data-value="7">7</button>
+                    <button class="calc-btn" type="button" data-value="8">8</button>
+                    <button class="calc-btn" type="button" data-value="9">9</button>
+                    <button class="calc-btn operator" type="button" data-value="*" title="Multiply">×</button>
+                    <button class="calc-btn" type="button" data-value="4">4</button>
+                    <button class="calc-btn" type="button" data-value="5">5</button>
+                    <button class="calc-btn" type="button" data-value="6">6</button>
+                    <button class="calc-btn operator" type="button" data-value="-" title="Subtract">−</button>
+                    <button class="calc-btn" type="button" data-value="1">1</button>
+                    <button class="calc-btn" type="button" data-value="2">2</button>
+                    <button class="calc-btn" type="button" data-value="3">3</button>
+                    <button class="calc-btn operator" type="button" data-value="+" title="Add">+</button>
+                    <button class="calc-btn secondary" type="button" data-action="sign" title="Toggle positive or negative">±</button>
+                    <button class="calc-btn" type="button" data-value="0">0</button>
+                    <button class="calc-btn" type="button" data-value=".">.</button>
+                    <button class="calc-btn equals" type="button" data-action="calculate" title="Calculate result">=</button>
+                </div>
+            </section>
+
+            <aside class="history-panel" id="history-panel" aria-labelledby="history-heading" aria-hidden="true">
+                <div class="history-header">
+                    <h2 id="history-heading">Calculation History</h2>
+                    <button class="close-history" id="close-history" type="button" title="Close calculation history" aria-label="Close calculation history">✕</button>
+                </div>
+                <div class="history-content" id="history-content" aria-live="polite">
+                    <div class="empty-history"><span aria-hidden="true">📜</span><p>No calculations yet</p><small>Your calculation history will appear here</small></div>
+                </div>
+                <button class="clear-history" id="clear-history" type="button" title="Clear calculation history">Clear History</button>
+            </aside>
+        </section>
+
+        <section class="feature-section" id="features" aria-labelledby="features-heading">
+            <h2 class="sr-only" id="features-heading">Features</h2>
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true">⚡</span><h3>Fast Calculations</h3><p>Optimized calculation engine designed for instant results.</p></div>
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true">⌨️</span><h3>Keyboard Support</h3><p>Calculate faster using your keyboard shortcuts.</p></div>
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true">🎨</span><h3>Premium Interface</h3><p>Modern glass design with smooth interactions.</p></div>
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true">🚀</span><h3>Future Ready</h3><p>Built for advanced features coming in v3.0.0.</p></div>
+        </section>
+
+        <section class="shortcut-section" id="documentation" aria-labelledby="shortcuts-heading">
+            <div class="shortcut-card">
+                <h2 id="shortcuts-heading">Keyboard Shortcuts</h2>
+                <div class="shortcuts">
+                    <div><kbd>0-9</kbd><span>Numbers</span></div>
+                    <div><kbd>+</kbd><span>Add</span></div>
+                    <div><kbd>-</kbd><span>Subtract</span></div>
+                    <div><kbd>*</kbd><span>Multiply</span></div>
+                    <div><kbd>/</kbd><span>Divide</span></div>
+                    <div><kbd>Enter</kbd><span>Calculate</span></div>
+                    <div><kbd>ESC</kbd><span>Clear</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-info" id="updates" aria-labelledby="about-heading">
+            <div class="info-card">
+                <h2 id="about-heading">About Smart Calculator</h2>
+                <p>Smart Calculator is a modern calculator application redesigned with a professional user interface, clean architecture and scalable features.</p>
+                <p>This project started as a basic calculator during the Oasis Infobyte Web Development Internship and is being transformed into a complete calculator experience.</p>
+            </div>
+            <div class="version-card"><h2>Current Version</h2><span>v2.0.0</span><p>Professional UI Foundation</p></div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-content">
+            <div class="footer-brand"><h2>🧮 Smart Calculator</h2><p>A modern calculator experience built with HTML, CSS and JavaScript.</p></div>
+            <nav class="footer-links" aria-label="Project links"><h3>Project</h3><a href="#documentation">Documentation</a><a href="#features">Features</a><a href="#updates">Updates</a></nav>
+            <nav class="footer-links" aria-label="Developer links"><h3>Developer</h3><a href="https://github.com/Aadi6386" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/aaditya-singh-8349a6371/" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+        </div>
+        <div class="footer-bottom"><p>Designed &amp; Developed by <strong>Aaditya Singh</strong></p><p>Smart Calculator v2.0.0 • Building towards v3.0.0 Pro</p><p>© 2026 Aaditya Singh. All Rights Reserved.</p></div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
 </body>
 </html>
