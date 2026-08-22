@@ -3,70 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A modern, local-first calculator with scientific tools, memory, history, and keyboard shortcuts.">
-    <meta name="keywords" content="calculator, smart calculator, JavaScript calculator, scientific calculator">
+    <meta name="description" content="Ledger Calculator — a real expression engine, unit converter and paper-tape history, built with vanilla JavaScript.">
+    <meta name="keywords" content="calculator, scientific calculator, unit converter, expression parser, JavaScript calculator">
     <meta name="author" content="Aaditya Singh">
-    <meta name="theme-color" content="#050816">
+    <meta name="theme-color" content="#12130f">
     <link rel="canonical" href="https://aadi6386.github.io/smart-calculator-js/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Smart Calculator | Advanced Calculator">
-    <meta property="og:description" content="A modern, local-first calculator with scientific tools, memory, history, and keyboard shortcuts.">
+    <meta property="og:title" content="Ledger Calculator | v3.0.0">
+    <meta property="og:description" content="A real expression engine, unit converter and paper-tape history — built with vanilla JavaScript.">
     <meta property="og:url" content="https://aadi6386.github.io/smart-calculator-js/">
-    <meta property="og:site_name" content="Smart Calculator">
+    <meta property="og:site_name" content="Ledger Calculator">
     <meta property="og:image" content="https://aadi6386.github.io/smart-calculator-js/assets/images/preview.png">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Smart Calculator | Advanced Calculator">
-    <meta name="twitter:description" content="A modern, local-first calculator with scientific tools, memory, history, and keyboard shortcuts.">
-    <title>Smart Calculator | Advanced Calculator</title>
+    <meta name="twitter:title" content="Ledger Calculator | v3.0.0">
+    <meta name="twitter:description" content="A real expression engine, unit converter and paper-tape history — built with vanilla JavaScript.">
+    <title>Ledger Calculator | v3.0.0</title>
 
-    <!-- Fonts and application styles -->
+    <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" href="assets/images/favicon.ico">
 </head>
 <body>
-    <div class="background-animation" aria-hidden="true"></div>
-
+    <div class="local-launch-notice" id="local-launch-notice" hidden role="alert">
+        <strong>Ledger needs a local server to start.</strong>
+        Double-click <code>start-ledger.command</code>, then use the browser window it opens.
+    </div>
     <header class="app-header">
         <div class="brand">
-            <div class="brand-logo" aria-hidden="true">🧮</div>
+            <div class="brand-mark" aria-hidden="true">§</div>
             <div class="brand-text">
-                <h1>Smart Calculator</h1>
-                <p>Calculate smarter. Think faster.</p>
+                <h1>Ledger Calculator</h1>
+                <p>An instrument for figures, not a toy.</p>
             </div>
         </div>
         <div class="header-actions" aria-label="Calculator controls">
-            <button class="header-btn" id="theme-toggle" type="button" title="Switch colour theme" aria-label="Switch to light theme">🌙</button>
-            <button class="header-btn" id="history-toggle" type="button" title="Open calculation history" aria-label="Open calculation history" aria-controls="history-panel" aria-expanded="false">📜</button>
+            <button class="header-btn" id="shortcuts-toggle" type="button" title="Keyboard shortcuts" aria-label="Show keyboard shortcuts" aria-haspopup="dialog">⌘</button>
+            <button class="header-btn" id="theme-toggle" type="button" title="Switch to Paper theme" aria-label="Switch to Paper theme">Ink</button>
+            <button class="header-btn" id="history-toggle" type="button" title="Open the tape" aria-label="Open calculation history" aria-controls="history-panel" aria-expanded="false">Tape</button>
         </div>
     </header>
 
+    <nav class="view-tabs" aria-label="Ledger sections">
+        <button class="view-tab active" id="tab-calculator" type="button" data-view="calculator" aria-selected="true">Calculator</button>
+        <button class="view-tab" id="tab-converter" type="button" data-view="converter" aria-selected="false">Converter</button>
+    </nav>
+
     <main class="app-container">
-        <section class="calculator-layout" aria-label="Smart Calculator">
-            <section class="calculator-card" aria-labelledby="calculator-heading">
+        <section class="calculator-layout" aria-label="Ledger Calculator">
+            <section class="calculator-card view-panel" id="view-calculator" aria-labelledby="calculator-heading">
                 <h2 class="sr-only" id="calculator-heading">Calculator</h2>
 
                 <div class="display-panel">
                     <div class="display-header">
-                        <span class="mode-status">Standard Mode</span>
-                        <span class="memory-status" id="memory-status" role="status" aria-live="polite">M: 0</span>
+                        <span class="mode-status" id="angle-mode-status" title="Toggle degrees / radians" role="button" tabindex="0" aria-label="Toggle angle mode, currently degrees">DEG</span>
+                        <span class="memory-status" id="memory-status" role="status" aria-live="polite">M 0</span>
                     </div>
-                    <div class="previous-display" id="previous-display" aria-live="polite" aria-atomic="true">0</div>
+                    <div class="expression-line" id="expression-display" aria-live="off">0</div>
                     <div class="main-display">
-                        <input id="display" type="text" value="0" readonly aria-label="Calculator result" aria-live="polite" aria-atomic="true" title="Double-click to copy the result">
+                        <span id="display" aria-label="Calculator result" aria-live="polite" aria-atomic="true" title="Double-click to copy the result">0</span>
                     </div>
-		    <div
-    			id="screen-reader-status"
-    			class="sr-only"
-    			aria-live="polite"
-    			aria-atomic="true">
-		    </div>
+                    <div id="screen-reader-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
                     <div class="calculation-info" aria-label="Calculator benefits">
-                        <div class="info-box"><span aria-hidden="true">⚡</span><p>Instant Calculation</p></div>
-                        <div class="info-box"><span aria-hidden="true">🔒</span><p>Secure Local</p></div>
-                        <div class="info-box"><span aria-hidden="true">🚀</span><p>Smart Engine</p></div>
+                        <div class="info-box"><span aria-hidden="true">∑</span><p>Real expressions</p></div>
+                        <div class="info-box"><span aria-hidden="true">⇄</span><p>Built-in converter</p></div>
+                        <div class="info-box"><span aria-hidden="true">✎</span><p>Paper-tape history</p></div>
                     </div>
                 </div>
 
@@ -79,61 +82,94 @@
 
                 <section class="scientific-panel" aria-labelledby="scientific-heading">
                     <div class="panel-header">
-                        <h3 id="scientific-heading">Scientific Tools</h3>
+                        <h3 id="scientific-heading">Scientific</h3>
                         <button class="mode-switch" id="scientific-toggle" type="button" title="Hide scientific tools" aria-expanded="true" aria-controls="scientific-tools">Hide</button>
                     </div>
                     <div class="scientific-buttons" id="scientific-tools">
-                        <button class="science-btn" type="button" data-value="sin" title="Sine">sin</button>
-                        <button class="science-btn" type="button" data-value="cos" title="Cosine">cos</button>
-                        <button class="science-btn" type="button" data-value="tan" title="Tangent">tan</button>
-                        <button class="science-btn" type="button" data-value="sqrt" title="Square root">√x</button>
-                        <button class="science-btn" type="button" data-value="power" title="Square">x²</button>
-                        <button class="science-btn" type="button" data-value="log" title="Base 10 logarithm">log</button>
+                        <button class="science-btn" type="button" data-func="sin" title="Sine">sin</button>
+                        <button class="science-btn" type="button" data-func="cos" title="Cosine">cos</button>
+                        <button class="science-btn" type="button" data-func="tan" title="Tangent">tan</button>
+                        <button class="science-btn" type="button" data-func="sqrt" title="Square root">√</button>
+                        <button class="science-btn" type="button" data-token="^2" title="Square">x²</button>
+                        <button class="science-btn" type="button" data-token="^" title="Power">xʸ</button>
+                        <button class="science-btn" type="button" data-func="log" title="Base 10 logarithm">log</button>
+                        <button class="science-btn" type="button" data-func="ln" title="Natural logarithm">ln</button>
+                        <button class="science-btn" type="button" data-token="pi" title="Pi">π</button>
+                        <button class="science-btn" type="button" data-token="e" title="Euler's number">e</button>
+                        <button class="science-btn" type="button" data-token="(" title="Open bracket">(</button>
+                        <button class="science-btn" type="button" data-token=")" title="Close bracket">)</button>
                     </div>
                 </section>
 
                 <div class="calculator-buttons" aria-label="Calculator keypad">
                     <button class="calc-btn danger" type="button" data-action="clear" title="Clear all">AC</button>
-                    <button class="calc-btn warning" type="button" data-action="delete" title="Delete last digit">DEL</button>
-                    <button class="calc-btn function" type="button" data-action="percentage" title="Percentage">%</button>
-                    <button class="calc-btn operator" type="button" data-value="/" title="Divide">÷</button>
-                    <button class="calc-btn" type="button" data-value="7">7</button>
-                    <button class="calc-btn" type="button" data-value="8">8</button>
-                    <button class="calc-btn" type="button" data-value="9">9</button>
-                    <button class="calc-btn operator" type="button" data-value="*" title="Multiply">×</button>
-                    <button class="calc-btn" type="button" data-value="4">4</button>
-                    <button class="calc-btn" type="button" data-value="5">5</button>
-                    <button class="calc-btn" type="button" data-value="6">6</button>
-                    <button class="calc-btn operator" type="button" data-value="-" title="Subtract">−</button>
-                    <button class="calc-btn" type="button" data-value="1">1</button>
-                    <button class="calc-btn" type="button" data-value="2">2</button>
-                    <button class="calc-btn" type="button" data-value="3">3</button>
-                    <button class="calc-btn operator" type="button" data-value="+" title="Add">+</button>
+                    <button class="calc-btn warning" type="button" data-action="delete" title="Delete last character">DEL</button>
+                    <button class="calc-btn function" type="button" data-token="%" title="Percent">%</button>
+                    <button class="calc-btn operator" type="button" data-token="/" title="Divide">÷</button>
+                    <button class="calc-btn" type="button" data-token="7">7</button>
+                    <button class="calc-btn" type="button" data-token="8">8</button>
+                    <button class="calc-btn" type="button" data-token="9">9</button>
+                    <button class="calc-btn operator" type="button" data-token="*" title="Multiply">×</button>
+                    <button class="calc-btn" type="button" data-token="4">4</button>
+                    <button class="calc-btn" type="button" data-token="5">5</button>
+                    <button class="calc-btn" type="button" data-token="6">6</button>
+                    <button class="calc-btn operator" type="button" data-token="-" title="Subtract">−</button>
+                    <button class="calc-btn" type="button" data-token="1">1</button>
+                    <button class="calc-btn" type="button" data-token="2">2</button>
+                    <button class="calc-btn" type="button" data-token="3">3</button>
+                    <button class="calc-btn operator" type="button" data-token="+" title="Add">+</button>
                     <button class="calc-btn secondary" type="button" data-action="sign" title="Toggle positive or negative">±</button>
-                    <button class="calc-btn" type="button" data-value="0">0</button>
-                    <button class="calc-btn" type="button" data-value=".">.</button>
+                    <button class="calc-btn" type="button" data-token="0">0</button>
+                    <button class="calc-btn" type="button" data-token="." title="Decimal point">.</button>
                     <button class="calc-btn equals" type="button" data-action="calculate" title="Calculate result">=</button>
+                </div>
+            </section>
+
+            <section class="calculator-card view-panel" id="view-converter" aria-labelledby="converter-heading" hidden>
+                <h2 class="sr-only" id="converter-heading">Unit Converter</h2>
+                <div class="converter-body">
+                    <label class="converter-label" for="converter-category">Category</label>
+                    <select id="converter-category" class="converter-select"></select>
+
+                    <div class="converter-row">
+                        <div class="converter-field">
+                            <label for="converter-from-value">From</label>
+                            <input id="converter-from-value" type="text" inputmode="decimal" value="1" aria-label="Value to convert">
+                            <select id="converter-from-unit" aria-label="Convert from unit"></select>
+                        </div>
+                        <button class="converter-swap" id="converter-swap" type="button" title="Swap units" aria-label="Swap units">⇄</button>
+                        <div class="converter-field">
+                            <label for="converter-to-value">To</label>
+                            <output id="converter-to-value" for="converter-from-value">0</output>
+                            <select id="converter-to-unit" aria-label="Convert to unit"></select>
+                        </div>
+                    </div>
+                    <p class="converter-note" id="converter-note">Values update as you type.</p>
                 </div>
             </section>
 
             <aside class="history-panel" id="history-panel" aria-labelledby="history-heading" aria-hidden="true">
                 <div class="history-header">
-                    <h2 id="history-heading">Calculation History</h2>
-                    <button class="close-history" id="close-history" type="button" title="Close calculation history" aria-label="Close calculation history">✕</button>
+                    <h2 id="history-heading">The Tape</h2>
+                    <button class="close-history" id="close-history" type="button" title="Close the tape" aria-label="Close calculation history">✕</button>
                 </div>
                 <div class="history-content" id="history-content" aria-live="polite">
-                    <div class="empty-history"><span aria-hidden="true">📜</span><p>No calculations yet</p><small>Your calculation history will appear here</small></div>
+                    <div class="empty-history"><span aria-hidden="true">✎</span><p>Nothing printed yet</p><small>Every calculation you run appears here</small></div>
                 </div>
-                <button class="clear-history" id="clear-history" type="button" title="Clear calculation history">Clear History</button>
+                <div class="history-actions">
+                    <button class="tape-btn" id="undo-btn" type="button" title="Undo last entry (Ctrl+Z)">Undo</button>
+                    <button class="tape-btn" id="export-history" type="button" title="Export tape as a text file">Export</button>
+                    <button class="tape-btn danger" id="clear-history" type="button" title="Clear calculation history">Clear</button>
+                </div>
             </aside>
         </section>
 
         <section class="feature-section" id="features" aria-labelledby="features-heading">
             <h2 class="sr-only" id="features-heading">Features</h2>
-            <div class="feature-card"><span class="feature-icon" aria-hidden="true">⚡</span><h3>Fast Calculations</h3><p>Optimized calculation engine designed for instant results.</p></div>
-            <div class="feature-card"><span class="feature-icon" aria-hidden="true">⌨️</span><h3>Keyboard Support</h3><p>Calculate faster using your keyboard shortcuts.</p></div>
-            <div class="feature-card"><span class="feature-icon" aria-hidden="true">🎨</span><h3>Premium Interface</h3><p>Modern glass design with smooth interactions.</p></div>
-            <div class="feature-card"><span class="feature-icon" aria-hidden="true">🚀</span><h3>Future Ready</h3><p>Built for advanced features coming in v3.0.0.</p></div>
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true">∑</span><h3>A Real Engine</h3><p>Type full expressions with brackets and precedence — no more chained two-number math.</p></div>
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true">⇄</span><h3>Unit Converter</h3><p>Length, weight, temperature, data and time, without leaving the ledger.</p></div>
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true">✎</span><h3>The Tape</h3><p>A paper-tape history you can undo, export and reuse, entry by entry.</p></div>
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true">⌘</span><h3>Built for Keys</h3><p>Every function reachable without a mouse, with a shortcut sheet on hand.</p></div>
         </section>
 
         <section class="shortcut-section" id="documentation" aria-labelledby="shortcuts-heading">
@@ -141,35 +177,61 @@
                 <h2 id="shortcuts-heading">Keyboard Shortcuts</h2>
                 <div class="shortcuts">
                     <div><kbd>0-9</kbd><span>Numbers</span></div>
-                    <div><kbd>+</kbd><span>Add</span></div>
-                    <div><kbd>-</kbd><span>Subtract</span></div>
-                    <div><kbd>*</kbd><span>Multiply</span></div>
-                    <div><kbd>/</kbd><span>Divide</span></div>
+                    <div><kbd>+ − × ÷</kbd><span>Operators</span></div>
+                    <div><kbd>^</kbd><span>Power</span></div>
+                    <div><kbd>( )</kbd><span>Brackets</span></div>
                     <div><kbd>Enter</kbd><span>Calculate</span></div>
-                    <div><kbd>ESC</kbd><span>Clear</span></div>
+                    <div><kbd>Esc</kbd><span>Clear / close</span></div>
+                    <div><kbd>Ctrl</kbd> + <kbd>Z</kbd><span>Undo</span></div>
+                    <div><kbd>?</kbd><span>Shortcut sheet</span></div>
                 </div>
             </div>
         </section>
 
         <section class="project-info" id="updates" aria-labelledby="about-heading">
             <div class="info-card">
-                <h2 id="about-heading">About Smart Calculator</h2>
-                <p>Smart Calculator is a modern calculator application redesigned with a professional user interface, clean architecture and scalable features.</p>
-                <p>This project started as a basic calculator during the Oasis Infobyte Web Development Internship and is being transformed into a complete calculator experience.</p>
+                <h2 id="about-heading">About Ledger Calculator</h2>
+                <p>Ledger Calculator began as a basic calculator during the Oasis Infobyte Web Development Internship, was rebuilt into a professional interface in v2.0.0, and now runs on a genuine expression engine of its own — tokenizer, parser and evaluator, no shortcuts.</p>
+                <p>v3.0.0 trades the borrowed glassmorphism look for a distinct paper-and-brass identity, and adds a unit converter, undo, and an installable offline app.</p>
             </div>
-            <div class="version-card"><h2>Current Version</h2><span>v2.0.0</span><p>Professional UI Foundation</p></div>
+            <div class="version-card"><h2>Current Version</h2><span>v3.0.0</span><p>The Ledger Edition</p></div>
         </section>
     </main>
 
     <footer class="app-footer">
         <div class="footer-content">
-            <div class="footer-brand"><h2>🧮 Smart Calculator</h2><p>A modern calculator experience built with HTML, CSS and JavaScript.</p></div>
+            <div class="footer-brand"><h2>§ Ledger Calculator</h2><p>A calculator built with HTML, CSS and vanilla JavaScript — no frameworks, no dependencies.</p></div>
             <nav class="footer-links" aria-label="Project links"><h3>Project</h3><a href="#documentation">Documentation</a><a href="#features">Features</a><a href="#updates">Updates</a></nav>
             <nav class="footer-links" aria-label="Developer links"><h3>Developer</h3><a href="https://github.com/Aadi6386" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/aaditya-singh-8349a6371/" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
         </div>
-        <div class="footer-bottom"><p>Designed &amp; Developed by <strong>Aaditya Singh</strong></p><p>Smart Calculator v2.0.0 • Building towards v3.0.0 Pro</p><p>© 2026 Aaditya Singh. All Rights Reserved.</p></div>
+        <div class="footer-bottom"><p>Designed &amp; Developed by <strong>Aaditya Singh</strong></p><p>Ledger Calculator v3.0.0 — The Ledger Edition</p><p>© 2026 Aaditya Singh. All Rights Reserved.</p></div>
     </footer>
 
-    <script src="assets/js/script.js"></script>
+    <div class="modal-backdrop" id="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-heading" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="shortcuts-modal-heading">Keyboard Shortcuts</h2>
+                <button class="close-history" id="close-shortcuts" type="button" aria-label="Close shortcuts">✕</button>
+            </div>
+            <ul class="modal-shortcut-list">
+                <li><kbd>0-9</kbd> <span>.</span> — enter digits</li>
+                <li><kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>^</kbd> — operators</li>
+                <li><kbd>(</kbd> <kbd>)</kbd> — brackets</li>
+                <li><kbd>%</kbd> — percent</li>
+                <li><kbd>Enter</kbd> or <kbd>=</kbd> — calculate</li>
+                <li><kbd>Backspace</kbd> — delete last character</li>
+                <li><kbd>Esc</kbd> — clear, or close this sheet</li>
+                <li><kbd>Ctrl</kbd> + <kbd>Z</kbd> — undo last entry</li>
+                <li><kbd>?</kbd> — open this sheet</li>
+            </ul>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+    <script>
+        if (window.location.protocol === "file:") {
+            document.querySelector("#local-launch-notice").hidden = false;
+        }
+    </script>
 </body>
 </html>
