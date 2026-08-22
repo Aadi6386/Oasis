@@ -1,0 +1,28 @@
+{
+    "name": "Ledger Calculator",
+    "short_name": "Ledger",
+    "description": "A calculator with a real expression engine, unit converter and paper-tape history.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#0f100c",
+    "theme_color": "#0f100c",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "assets/images/favicon.ico",
+            "sizes": "48x48",
+            "type": "image/x-icon"
+        },
+        {
+            "src": "assets/images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
