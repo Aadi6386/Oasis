@@ -13,6 +13,11 @@
 
 ---
 
+<p align="center">
+  <img src="./assets/images/preview.png" alt="Ledger Calculator Preview" width="900">
+</p>
+
+---
 # 🌟 About The Project
 
 **Ledger Calculator** is a modern, responsive, and accessible calculator application built using **HTML, CSS, and Vanilla JavaScript (ES Modules)**.
